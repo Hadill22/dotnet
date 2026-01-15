@@ -1,0 +1,170 @@
+﻿<div class="container mt-5">
+  <div class="row justify-content-center">
+    <div class="col-md-8 col-lg-6">
+      <div class="card shadow">
+        <div class="card-header bg-success text-white text-center">
+          <h3 class="mb-0">
+            <i class="fas fa-user-plus me-2"></i>Créer un compte
+          </h3>
+        </div>
+        <div class="card-body p-4">
+          
+          <!-- Message d'erreur -->
+          <div *ngIf="errorMessage" class="alert alert-danger alert-dismissible fade show" role="alert">
+            <i class="fas fa-exclamation-circle me-2"></i>{{ errorMessage }}
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+          </div>
+          
+          <form (ngSubmit)="register()" #registerForm="ngForm">
+            <div class="row">
+              <div class="col-md-6 mb-3">
+                <label for="firstName" class="form-label">
+                  <i class="fas fa-user me-2"></i>Prénom
+                </label>
+                <input 
+                  type="text" 
+                  class="form-control" 
+                  id="firstName"
+                  [(ngModel)]="firstName"
+                  name="firstName"
+                  placeholder="Votre prénom"
+                  required>
+              </div>
+
+              <div class="col-md-6 mb-3">
+                <label for="lastName" class="form-label">
+                  <i class="fas fa-user me-2"></i>Nom
+                </label>
+                <input 
+                  type="text" 
+                  class="form-control" 
+                  id="lastName"
+                  [(ngModel)]="lastName"
+                  name="lastName"
+                  placeholder="Votre nom"
+                  required>
+              </div>
+            </div>
+
+            <div class="mb-3">
+              <label for="email" class="form-label">
+                <i class="fas fa-envelope me-2"></i>Adresse Email
+              </label>
+              <input 
+                type="email" 
+                class="form-control" 
+                id="email"
+                [(ngModel)]="email"
+                name="email"
+                placeholder="votre@email.com"
+                required>
+            </div>
+
+            <div class="mb-3">
+              <label for="password" class="form-label">
+                <i class="fas fa-lock me-2"></i>Mot de passe
+              </label>
+              <input 
+                type="password" 
+                class="form-control" 
+                id="password"
+                [(ngModel)]="password"
+                name="password"
+                placeholder="Créez un mot de passe sécurisé"
+                required>
+              <div class="form-text">
+                Minimum 8 caractères avec majuscules, minuscules et chiffres
+              </div>
+            </div>
+
+            <div class="mb-3">
+              <label for="confirmPassword" class="form-label">
+                <i class="fas fa-lock me-2"></i>Confirmer le mot de passe
+              </label>
+              <input 
+                type="password" 
+                class="form-control" 
+                id="confirmPassword"
+                [(ngModel)]="confirmPassword"
+                name="confirmPassword"
+                placeholder="Répétez votre mot de passe"
+                required>
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label">
+                <i class="fas fa-graduation-cap me-2"></i>Type de compte
+              </label>
+              <div class="form-check">
+                <input 
+                  class="form-check-input" 
+                  type="radio" 
+                  name="accountType" 
+                  id="student" 
+                  value="student"
+                  [(ngModel)]="accountType"
+                  checked>
+                <label class="form-check-label" for="student">
+                  Étudiant / Apprenant
+                </label>
+              </div>
+              <div class="form-check">
+                <input 
+                  class="form-check-input" 
+                  type="radio" 
+                  name="accountType" 
+                  id="coach" 
+                  value="coach"
+                  [(ngModel)]="accountType">
+                <label class="form-check-label" for="coach">
+                  Coach / Mentor
+                </label>
+              </div>
+            </div>
+
+            <div class="form-check mb-4">
+              <input 
+                class="form-check-input" 
+                type="checkbox" 
+                id="terms"
+                [(ngModel)]="acceptTerms"
+                name="acceptTerms"
+                required>
+              <label class="form-check-label" for="terms">
+                J'accepte les <a href="#" class="text-decoration-none">conditions d'utilisation</a> 
+                et la <a href="#" class="text-decoration-none">politique de confidentialité</a>
+              </label>
+            </div>
+
+            <div class="d-grid gap-2">
+              <button 
+                type="submit" 
+                class="btn btn-success btn-lg"
+                [disabled]="!acceptTerms || !email || !password || !firstName || !lastName || password !== confirmPassword || isLoading">
+                
+                <span *ngIf="!isLoading">
+                  <i class="fas fa-user-check me-2"></i>Créer mon compte
+                </span>
+                
+                <span *ngIf="isLoading">
+                  <span class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>
+                  Création en cours...
+                </span>
+              </button>
+            </div>
+
+            <div class="text-center mt-3">
+              <p class="mb-0">Vous avez déjà un compte ?</p>
+              <a routerLink="/auth/login" class="btn btn-outline-success btn-sm mt-2">
+                <i class="fas fa-sign-in-alt me-1"></i>Se connecter
+              </a>
+            </div>
+          </form>
+        </div>
+        <div class="card-footer text-center text-muted">
+          <small>Rejoignez notre communauté de +10 000 membres</small>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
